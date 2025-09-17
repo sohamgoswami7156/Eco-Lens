@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoLens - Environmental Impact Scanner</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🌱</span>
+                <h1>EcoLens</h1>
+            </div>
+            <p class="tagline">Discover the environmental impact of everyday items</p>
+            <div class="api-info">
+                <p><strong>New:</strong> Now detects any object! Uses Google Cloud Vision API for real object detection.</p>
+                <button id="settingsBtn" class="settings-btn">⚙️ Settings</button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-content">
+                        <div class="upload-icon">📸</div>
+                        <h3>Upload a photo</h3>
+                        <p>Take a picture or select an image to analyze its environmental impact</p>
+                        <button class="upload-btn" id="uploadBtn">Choose Photo</button>
+                        <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="loading-section" id="loadingSection" style="display: none;">
+                <div class="loading-spinner"></div>
+                <p>Analyzing your image...</p>
+            </div>
+
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <div class="results-card">
+                    <div class="item-header">
+                        <div class="item-info">
+                            <h2 id="itemName">Item Name</h2>
+                            <p class="confidence" id="confidence">Confidence: 85%</p>
+                        </div>
+                        <div class="impact-score" id="impactScore">
+                            <span class="score-icon">✅</span>
+                            <span class="score-text">Eco-Friendly</span>
+                        </div>
+                    </div>
+                    
+                    <div class="impact-details">
+                        <div class="detail-item">
+                            <div class="detail-icon">🌍</div>
+                            <div class="detail-content">
+                                <h4>Carbon Footprint</h4>
+                                <p id="carbonFootprint">0g CO₂ per unit</p>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <div class="detail-icon">♻️</div>
+                            <div class="detail-content">
+                                <h4>Recyclability</h4>
+                                <p id="recyclability">Information not available</p>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <div class="detail-icon">💡</div>
+                            <div class="detail-content">
+                                <h4>Sustainability Tip</h4>
+                                <p id="sustainabilityTip">No tips available</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="learn-more-btn" id="learnMoreBtn">Learn More About Manufacturing</button>
+                        <button class="analyze-another-btn" id="analyzeAnotherBtn">Analyze Another Item</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Powered by Google Cloud Vision API</p>
+        </footer>
+    </div>
+
+    <!-- Manufacturing Process Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Manufacturing Process</h2>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="process-section">
+                    <h3>🏭 Manufacturing Steps</h3>
+                    <ol id="manufacturingSteps" class="process-steps">
+                        <!-- Steps will be populated by JavaScript -->
+                    </ol>
+                </div>
+                
+                <div class="impact-section">
+                    <h3>⚠️ Environmental Impact</h3>
+                    <ul id="environmentalImpact" class="impact-list">
+                        <!-- Impact points will be populated by JavaScript -->
+                    </ul>
+                </div>
+                
+                <div class="explanation-section">
+                    <h3>🔍 Why It's Harmful</h3>
+                    <p id="whyHarmful" class="explanation-text">
+                        <!-- Explanation will be populated by JavaScript -->
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Settings</h2>
+                <button class="modal-close" id="settingsClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-section">
+                    <h3>🔑 Google Cloud Vision API Key</h3>
+                    <p>Enter your Google Cloud Vision API key to enable real object detection for any item. Without this key, the app will use fallback detection with limited accuracy.</p>
+                    <div class="input-group">
+                        <input type="password" id="apiKeyInput" placeholder="Enter your API key">
+                        <button id="saveApiKey" class="save-btn">Save</button>
+                    </div>
+                    <p class="help-text">
+                        <strong>How to get an API key:</strong><br>
+                        1. Go to <a href="https://console.cloud.google.com/" target="_blank">Google Cloud Console</a><br>
+                        2. Create a new project or select existing one<br>
+                        3. Enable the Vision API<br>
+                        4. Create credentials (API key)<br>
+                        5. Copy and paste the key above
+                    </p>
+                </div>
+                
+                <div class="settings-section">
+                    <h3>ℹ️ About Object Detection</h3>
+                    <p>EcoLens can now detect any object in your photos using AI. When an object is detected:</p>
+                    <ul>
+                        <li><strong>Known items:</strong> Shows detailed environmental data from our database</li>
+                        <li><strong>Unknown items:</strong> Provides generic environmental assessment based on object category</li>
+                        <li><strong>Fallback mode:</strong> Uses simulation if API is unavailable</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

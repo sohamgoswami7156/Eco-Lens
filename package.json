@@ -1,0 +1,27 @@
+{
+  "name": "ecolens",
+  "version": "1.0.0",
+  "description": "Environmental Impact Scanner - Analyze the environmental impact of everyday items from photos",
+  "main": "index.html",
+  "scripts": {
+    "start": "python3 server.py",
+    "dev": "python3 server.py",
+    "build": "echo 'No build step required for static files'",
+    "serve": "python3 server.py"
+  },
+  "keywords": [
+    "environmental",
+    "sustainability",
+    "vision-api",
+    "carbon-footprint",
+    "recycling",
+    "eco-friendly"
+  ],
+  "author": "EcoLens Team",
+  "license": "MIT",
+  "devDependencies": {},
+  "dependencies": {},
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
